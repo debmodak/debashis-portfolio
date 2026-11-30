@@ -1,5 +1,6 @@
 import { Award, ExternalLink } from 'lucide-react';
 import { certificationsData } from '../../data/certifications';
+import { Reveal } from '../common/Reveal';
 
 export function CertificationsSection() {
   return (
@@ -9,25 +10,25 @@ export function CertificationsSection() {
       aria-labelledby="certifications-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-3xl">
+        <Reveal className="mb-10 max-w-3xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary)]">
             07 // Training &amp; Certifications
           </p>
           <h2
             id="certifications-heading"
-            className="mt-2 font-display text-3xl font-black tracking-tight text-[var(--text-primary)] sm:text-5xl"
+            className="mt-2 font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-[var(--text-primary)]"
           >
             Verified{' '}
             <span className="text-[var(--accent-primary)]">training credentials.</span>
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {certificationsData.map((cert) => (
-            <article
-              key={cert.id}
-              className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg"
-            >
+          {certificationsData.map((cert, idx) => (
+            <Reveal key={cert.id} delay={idx * 0.08}>
+              <article
+                className="card-surface flex h-full flex-col justify-between rounded-3xl border p-7 hover:-translate-y-1"
+              >
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
@@ -54,7 +55,8 @@ export function CertificationsSection() {
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
-            </article>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

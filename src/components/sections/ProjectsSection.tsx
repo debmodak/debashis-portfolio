@@ -23,17 +23,18 @@ export function ProjectsSection() {
   const renderGroup = (heading: string, items: ProjectCaseStudy[], isFeatured = false) => {
     if (items.length === 0) return null;
     return (
-      <div className="space-y-6">
+      <Reveal className="space-y-6">
         <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--text-secondary)]">
           {heading}
         </h3>
         <div className="grid gap-6 md:grid-cols-2">
-          {items.map((project) => (
+          {items.map((project, idx) => (
             <motion.article
               layout
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               key={project.slug}
               className={`card-surface group flex flex-col justify-between rounded-[2rem] border p-7 hover:-translate-y-1.5 ${
                 isFeatured ? 'ring-1 ring-[var(--accent-primary)]/20' : ''
@@ -132,7 +133,7 @@ export function ProjectsSection() {
             </motion.article>
           ))}
         </div>
-      </div>
+      </Reveal>
     );
   };
 
@@ -162,30 +163,32 @@ export function ProjectsSection() {
         </Reveal>
 
         {/* Category Filter Bar */}
-        <div
-          role="group"
-          aria-label="Filter projects by category"
-          className="mb-10 flex flex-wrap gap-2"
-        >
-          {projectCategories.map((category) => {
-            const isSelected = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 font-mono text-xs font-medium transition-all duration-150 ${
-                  isSelected
-                    ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                    : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
+        <Reveal delay={0.08}>
+          <div
+            role="group"
+            aria-label="Filter projects by category"
+            className="mb-10 flex flex-wrap gap-2"
+          >
+            {projectCategories.map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`rounded-full px-4 py-2 font-mono text-xs font-medium transition-all duration-150 ${
+                    isSelected
+                      ? 'bg-[var(--accent-primary)] text-white shadow-sm'
+                      : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
 
         <div className="space-y-14">
           {renderGroup('Featured AI Projects', featured, true)}

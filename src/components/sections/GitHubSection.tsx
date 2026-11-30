@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AlertCircle, ExternalLink, GitFork, Github, RefreshCw, Star } from 'lucide-react';
 import { profileData } from '../../data/profile';
 import { fetchGitHubProfileAndRepos, type GitHubFetchResult } from '../../services/github';
+import { Reveal } from '../common/Reveal';
 
 export function GitHubSection() {
   const [state, setState] = useState<GitHubFetchResult | null>(null);
@@ -39,14 +40,14 @@ export function GitHubSection() {
       aria-labelledby="github-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary)]">
               08 // Open Source Activity
             </p>
             <h2
               id="github-heading"
-              className="mt-2 font-display text-3xl font-black tracking-tight text-[var(--text-primary)] sm:text-5xl"
+              className="mt-2 font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-[var(--text-primary)]"
             >
               GitHub{' '}
               <span className="text-[var(--accent-primary)]">@{profileData.githubUsername}</span>
@@ -63,7 +64,7 @@ export function GitHubSection() {
             View Full Profile
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
-        </div>
+        </Reveal>
 
         {/* Loading Skeleton */}
         {loading && (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   ArrowDown,
   Download,
@@ -9,7 +9,6 @@ import {
   Mail,
   MapPin,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
 import { profileData } from '../../data/profile';
 
@@ -21,13 +20,47 @@ const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function HeroSection({ onOpenResume }: HeroSectionProps) {
   const [titleIndex, setTitleIndex] = useState(0);
+  const [charCount, setCharCount] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
 
+  // Typewriter + backspace-delete loop (matching banti-j.netlify.app)
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % profileData.rotatingTitles.length);
-    }, 3000);
-    return () => window.clearInterval(interval);
-  }, []);
+    const currentTitle = profileData.rotatingTitles[titleIndex] ?? '';
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      Boolean(window.matchMedia('(prefers-reduced-motion: reduce)')?.matches);
+
+    if (prefersReducedMotion) {
+      setCharCount(currentTitle.length);
+      return;
+    }
+
+    let timeoutId: number;
+
+    if (!isDeleting && charCount < currentTitle.length) {
+      timeoutId = window.setTimeout(() => {
+        setCharCount((c) => c + 1);
+      }, 65);
+    } else if (!isDeleting && charCount === currentTitle.length) {
+      timeoutId = window.setTimeout(() => {
+        setIsDeleting(true);
+      }, 1700);
+    } else if (isDeleting && charCount > 0) {
+      timeoutId = window.setTimeout(() => {
+        setCharCount((c) => c - 1);
+      }, 35);
+    } else {
+      timeoutId = window.setTimeout(() => {
+        setIsDeleting(false);
+        setTitleIndex((prev) => (prev + 1) % profileData.rotatingTitles.length);
+      }, 220);
+    }
+
+    return () => window.clearTimeout(timeoutId);
+  }, [charCount, isDeleting, titleIndex]);
+
+  const typedTitle = (profileData.rotatingTitles[titleIndex] ?? '').slice(0, charCount);
 
   return (
     <section
@@ -43,9 +76,9 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Editorial Content */}
-          <div className="space-y-6 lg:col-span-7">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Editorial Content (order-2 on mobile so portrait leads) */}
+          <div className="order-2 space-y-6 lg:order-1 lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -79,28 +112,19 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               </span>
             </motion.div>
 
-            {/* Animated Focus Area */}
+            {/* Typewriter + Backspace-Delete Rotating Headline */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.14, ease: EASE }}
-              className="flex flex-wrap items-center gap-2 text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl"
+              className="flex min-h-[2.25rem] items-center font-mono text-lg font-semibold tracking-tight text-[var(--accent-primary)] sm:min-h-[2.5rem] sm:text-2xl"
+              aria-live="polite"
             >
-              <span className="text-[var(--text-secondary)]">Focus:</span>
-              <div className="relative h-8 min-w-[260px] overflow-hidden sm:min-w-[350px]">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={profileData.rotatingTitles[titleIndex]}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.24, ease: EASE }}
-                    className="absolute inset-0 flex items-center text-[var(--accent-primary)]"
-                  >
-                    {profileData.rotatingTitles[titleIndex]}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
+              <span>{typedTitle}</span>
+              <span
+                aria-hidden="true"
+                className="ml-1 inline-block h-6 w-[2px] animate-pulse bg-[var(--accent-primary)] sm:h-7"
+              />
             </motion.div>
 
             <motion.p
@@ -195,60 +219,58 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             </motion.div>
           </div>
 
-          {/* Right Layered Editorial Portrait Composition */}
+          {/* Right Editorial Portrait Composition (circular medallion style) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
-            className="flex flex-col items-center lg:col-span-5 lg:items-end"
+            className="order-1 flex flex-col items-center lg:order-2 lg:col-span-5 lg:items-end"
           >
-            <div className="relative w-full max-w-[360px] p-4">
-              {/* Thin decorative orbital ring */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full border border-dashed border-[var(--accent-primary)]/30"
-              />
-              {/* Soft teal/indigo layered backdrop */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-4 -rotate-3 rounded-[2.5rem] bg-gradient-to-br from-[var(--accent-primary)]/20 via-[var(--bg-secondary)] to-[var(--accent-secondary)]/15"
-              />
-
-              {/* Masked Arch Portrait Frame */}
-              <div className="relative overflow-hidden rounded-t-[9rem] rounded-b-[2.5rem] border border-[var(--border-color)] bg-[var(--bg-card)] shadow-2xl">
-                <img
-                  src={profileData.portraitUrl}
-                  alt={profileData.portraitAlt}
-                  width={400}
-                  height={400}
-                  className="aspect-square w-full object-cover object-top transition-transform duration-500 hover:scale-[1.03]"
-                  loading="eager"
+            <div className="relative flex w-full max-w-[340px] flex-col items-center sm:max-w-[380px]">
+              {/* Concentric circular medallion */}
+              <div className="relative flex aspect-square w-full items-center justify-center p-5">
+                {/* Soft ambient glow */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-4 rounded-full bg-gradient-to-br from-[var(--accent-primary)]/25 via-transparent to-[var(--accent-secondary)]/20 blur-xl"
                 />
-                <div className="flex items-center justify-between border-t border-[var(--border-color)] bg-[var(--bg-card)]/95 px-5 py-3.5 backdrop-blur-sm">
-                  <div>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--accent-primary)]">
-                      {profileData.currentOrganization}
-                    </p>
-                    <p className="text-sm font-bold text-[var(--text-primary)]">
-                      {profileData.headline}
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-[var(--accent-tint)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--accent-primary)]">
-                    {profileData.location}
-                  </span>
+                {/* Outer dashed ring */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full border border-dashed border-[var(--accent-primary)]/35"
+                />
+                {/* Inner solid ring */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-3 rounded-full border border-[var(--border-color)]"
+                />
+
+                {/* Circular portrait */}
+                <div className="relative z-10 h-full w-full overflow-hidden rounded-full border-4 border-[var(--bg-card)] shadow-2xl ring-2 ring-[var(--accent-primary)]/40">
+                  <img
+                    src={profileData.portraitUrl}
+                    alt={profileData.portraitAlt}
+                    width={400}
+                    height={400}
+                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.04]"
+                    loading="eager"
+                  />
                 </div>
               </div>
 
-              {/* Floating minimal technical pill */}
+              {/* Overlapping status pill bar */}
               <motion.div
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.32, ease: EASE }}
-                className="absolute -left-2 bottom-20 hidden items-center gap-2 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)]/95 px-3.5 py-2 shadow-lg backdrop-blur-sm sm:flex"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.3, ease: EASE }}
+                className="relative z-20 -mt-7 flex w-[92%] items-center justify-between rounded-full border border-[var(--border-color)] bg-[var(--bg-card)]/95 px-5 py-3 font-mono text-xs shadow-lg backdrop-blur-sm"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent-secondary)]" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-semibold text-[var(--text-primary)]">
-                  GenAI • FastAPI • QA
+                <span className="inline-flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+                  <span className="h-2 w-2 rounded-full bg-[var(--accent-primary)]" aria-hidden="true" />
+                  Dev5 • {profileData.currentOrganization}
+                </span>
+                <span className="font-semibold text-[var(--accent-primary)]">
+                  @{profileData.githubUsername}
                 </span>
               </motion.div>
             </div>

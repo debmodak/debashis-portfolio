@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { Check, Copy, Github, Linkedin, Mail, MapPin, Send } from 'lucide-react';
 import { profileData } from '../../data/profile';
+import { Reveal } from '../common/Reveal';
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, 'Please enter your full name (at least 2 characters).'),
@@ -79,20 +80,20 @@ export function ContactSection() {
   return (
     <section id="contact" className="py-20 sm:py-24" aria-labelledby="contact-heading">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 max-w-3xl">
+        <Reveal className="mb-12 max-w-3xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary)]">
             09 // Contact
           </p>
           <h2
             id="contact-heading"
-            className="mt-2 font-display text-3xl font-black tracking-tight text-[var(--text-primary)] sm:text-5xl"
+            className="mt-2 font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-[var(--text-primary)]"
           >
             Have an engineering challenge?{' '}
             <span className="text-[var(--accent-primary)]">Let&rsquo;s connect.</span>
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="grid gap-8 lg:grid-cols-12">
+        <Reveal delay={0.08} className="grid gap-8 lg:grid-cols-12">
           {/* Direct Contact Card */}
           <div className="space-y-6 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 lg:col-span-5">
             <div>
@@ -302,7 +303,7 @@ export function ContactSection() {
               {submitStatus === 'submitting' ? 'Sending...' : 'Send Message'}
             </button>
           </form>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

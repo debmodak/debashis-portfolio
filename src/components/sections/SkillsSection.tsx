@@ -34,49 +34,56 @@ export function SkillsSection() {
         </Reveal>
 
         {/* Accessible Category Filter Pills */}
-        <div
-          role="group"
-          aria-label="Filter skills by category"
-          className="mb-8 flex flex-wrap gap-2"
-        >
-          {skillCategories.map((category) => {
-            const isSelected = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 font-mono text-xs font-medium transition-all duration-150 ${
-                  isSelected
-                    ? 'bg-[var(--accent-primary)] text-white shadow-sm'
-                    : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
+        <Reveal delay={0.08}>
+          <div
+            role="group"
+            aria-label="Filter skills by category"
+            className="mb-8 flex flex-wrap gap-2"
+          >
+            {skillCategories.map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`rounded-full px-4 py-2 font-mono text-xs font-medium transition-all duration-150 ${
+                    isSelected
+                      ? 'bg-[var(--accent-primary)] text-white shadow-sm'
+                      : 'border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
 
         {/* Skills Grid */}
         <motion.div
           layout
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.08 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="grid gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
         >
-          {filteredSkills.map((skill) => (
+          {filteredSkills.map((skill, idx) => (
             <motion.div
               layout
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.2 }}
+              initial={{ opacity: 0, y: 14, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.05 }}
+              transition={{ duration: 0.28, delay: Math.min(idx * 0.015, 0.25) }}
               key={`${skill.category}-${skill.name}`}
               title={skill.description}
               className="card-surface group rounded-2xl border p-4 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]/70"
             >
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-tint)] text-[var(--accent-primary)] transition-colors duration-200 group-hover:bg-[var(--accent-primary)] group-hover:text-white">
-                  <SkillIcon category={skill.category} />
+                  <SkillIcon name={skill.name} category={skill.category} />
                 </span>
                 <div className="min-w-0">
                   <h3 className="truncate text-sm font-bold text-[var(--text-primary)]">
