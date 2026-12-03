@@ -4,7 +4,11 @@ import { Reveal } from '../common/Reveal';
 
 export function ResearchSection() {
   return (
-    <section id="research" className="py-20 sm:py-24" aria-labelledby="research-heading">
+    <section
+      id="research"
+      className="border-b border-[var(--border-color)] bg-[var(--bg-secondary)] py-20 sm:py-24"
+      aria-labelledby="research-heading"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal className="mb-10 max-w-3xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary)]">

@@ -3,7 +3,6 @@ import { Route, Routes } from 'react-router-dom';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { ResumeModal } from './components/common/ResumeModal';
-import { DeveloperTerminalModal } from './components/common/DeveloperTerminalModal';
 import { useTheme } from './hooks/useTheme';
 import { useActiveSection } from './hooks/useActiveSection';
 import { Home } from './pages/Home';
@@ -16,8 +15,8 @@ const NotFound = lazy(() => import('./pages/NotFound').then((m) => ({ default: m
 const SECTION_IDS = [
   'home',
   'about',
-  'experience',
   'skills',
+  'experience',
   'projects',
   'research',
   'education',
@@ -30,7 +29,6 @@ export default function App() {
   const { theme, setTheme } = useTheme();
   const activeSection = useActiveSection(SECTION_IDS);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [terminalOpen, setTerminalOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-200">
@@ -39,7 +37,6 @@ export default function App() {
         theme={theme}
         onThemeChange={setTheme}
         onOpenResume={() => setResumeOpen(true)}
-        onOpenTerminal={() => setTerminalOpen(true)}
       />
 
       <main id="main-content" className="flex-1">
@@ -61,7 +58,6 @@ export default function App() {
       <Footer />
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
-      <DeveloperTerminalModal isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />
     </div>
   );
 }

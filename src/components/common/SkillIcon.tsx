@@ -57,137 +57,138 @@ import type { SkillItem } from '../../types/portfolio';
 interface SkillIconProps {
   name?: string;
   category: SkillItem['category'];
+  className?: string;
 }
 
-export function SkillIcon({ name, category }: SkillIconProps) {
-  const cls = 'w-4 h-4 shrink-0';
-
+export function SkillIcon({ name, category, className = 'w-6 h-6 shrink-0' }: SkillIconProps) {
   if (name) {
     switch (name) {
       case 'Python':
-        return <SiPython className={cls} aria-hidden="true" />;
+        return <SiPython className={className} style={{ color: '#3776AB' }} aria-hidden="true" />;
       case 'TypeScript':
-        return <SiTypescript className={cls} aria-hidden="true" />;
+        return <SiTypescript className={className} style={{ color: '#3178C6' }} aria-hidden="true" />;
       case 'JavaScript':
-        return <SiJavascript className={cls} aria-hidden="true" />;
+        return <SiJavascript className={className} style={{ color: '#F7DF1E' }} aria-hidden="true" />;
       case 'Java':
-        return <FaJava className={cls} aria-hidden="true" />;
+        return <FaJava className={className} style={{ color: '#ED8B00' }} aria-hidden="true" />;
       case 'SQL':
-        return <TbSql className={cls} aria-hidden="true" />;
+        return <TbSql className={className} style={{ color: '#00758F' }} aria-hidden="true" />;
       case 'Go':
-        return <SiGo className={cls} aria-hidden="true" />;
+        return <SiGo className={className} style={{ color: '#00ADD8' }} aria-hidden="true" />;
       case 'Retrieval-Augmented Generation':
-        return <Workflow className={cls} aria-hidden="true" />;
+        return <Workflow className={className} style={{ color: '#38BDF8' }} aria-hidden="true" />;
       case 'LangChain':
-        return <SiLangchain className={cls} aria-hidden="true" />;
+        return <SiLangchain className={className} style={{ color: '#10B981' }} aria-hidden="true" />;
       case 'Ollama':
-        return <SiOllama className={cls} aria-hidden="true" />;
+        return <SiOllama className={`${className} text-[var(--text-primary)]`} aria-hidden="true" />;
       case 'llama.cpp':
+        return <Cpu className={className} style={{ color: '#A855F7' }} aria-hidden="true" />;
       case 'GGUF Quantization':
-        return <Cpu className={cls} aria-hidden="true" />;
+        return <Cpu className={className} style={{ color: '#EC4899' }} aria-hidden="true" />;
       case 'MedGemma':
+        return <Bot className={className} style={{ color: '#14B8A6' }} aria-hidden="true" />;
       case 'Qwen2.5':
-        return <Bot className={cls} aria-hidden="true" />;
+        return <Bot className={className} style={{ color: '#818CF8' }} aria-hidden="true" />;
       case 'Embeddings':
-        return <TbVector className={cls} aria-hidden="true" />;
+        return <TbVector className={className} style={{ color: '#06B6D4' }} aria-hidden="true" />;
       case 'Vector Search':
-        return <Search className={cls} aria-hidden="true" />;
+        return <Search className={className} style={{ color: '#22D3EE' }} aria-hidden="true" />;
       case 'Prompt Engineering':
-        return <Sparkles className={cls} aria-hidden="true" />;
+        return <Sparkles className={className} style={{ color: '#F59E0B' }} aria-hidden="true" />;
       case 'Token Metering':
-        return <Gauge className={cls} aria-hidden="true" />;
+        return <Gauge className={className} style={{ color: '#FB7185' }} aria-hidden="true" />;
       case 'FastAPI':
-        return <SiFastapi className={cls} aria-hidden="true" />;
+        return <SiFastapi className={className} style={{ color: '#009688' }} aria-hidden="true" />;
       case 'Pydantic':
-        return <SiPydantic className={cls} aria-hidden="true" />;
+        return <SiPydantic className={className} style={{ color: '#E92063' }} aria-hidden="true" />;
       case 'Node.js':
-        return <SiNodedotjs className={cls} aria-hidden="true" />;
+        return <SiNodedotjs className={className} style={{ color: '#339933' }} aria-hidden="true" />;
       case 'Express.js':
-        return <SiExpress className={cls} aria-hidden="true" />;
+        return <SiExpress className={className} style={{ color: '#94A3B8' }} aria-hidden="true" />;
       case 'REST APIs':
-        return <TbApi className={cls} aria-hidden="true" />;
+        return <TbApi className={className} style={{ color: '#38BDF8' }} aria-hidden="true" />;
       case 'SQLAlchemy':
-        return <SiSqlalchemy className={cls} aria-hidden="true" />;
+        return <SiSqlalchemy className={className} style={{ color: '#D71F00' }} aria-hidden="true" />;
       case 'Alembic':
-        return <GitBranch className={cls} aria-hidden="true" />;
+        return <GitBranch className={className} style={{ color: '#F97316' }} aria-hidden="true" />;
       case 'Next.js':
-        return <SiNextdotjs className={cls} aria-hidden="true" />;
+        return <SiNextdotjs className={`${className} text-[var(--text-primary)]`} aria-hidden="true" />;
       case 'React':
-        return <SiReact className={cls} aria-hidden="true" />;
+        return <SiReact className={className} style={{ color: '#61DAFB' }} aria-hidden="true" />;
       case 'Tailwind CSS':
-        return <SiTailwindcss className={cls} aria-hidden="true" />;
+        return <SiTailwindcss className={className} style={{ color: '#06B6D4' }} aria-hidden="true" />;
       case 'HTML':
-        return <SiHtml5 className={cls} aria-hidden="true" />;
+        return <SiHtml5 className={className} style={{ color: '#E34F26' }} aria-hidden="true" />;
       case 'CSS':
-        return <SiCss className={cls} aria-hidden="true" />;
+        return <SiCss className={className} style={{ color: '#1572B6' }} aria-hidden="true" />;
       case 'Azure SQL':
-        return <VscAzure className={cls} aria-hidden="true" />;
+        return <VscAzure className={className} style={{ color: '#0078D4' }} aria-hidden="true" />;
       case 'PostgreSQL':
-        return <SiPostgresql className={cls} aria-hidden="true" />;
+        return <SiPostgresql className={className} style={{ color: '#4169E1' }} aria-hidden="true" />;
       case 'MongoDB':
-        return <SiMongodb className={cls} aria-hidden="true" />;
+        return <SiMongodb className={className} style={{ color: '#47A248' }} aria-hidden="true" />;
       case 'MySQL':
-        return <SiMysql className={cls} aria-hidden="true" />;
+        return <SiMysql className={className} style={{ color: '#4479A1' }} aria-hidden="true" />;
       case 'SQLite':
-        return <SiSqlite className={cls} aria-hidden="true" />;
+        return <SiSqlite className={className} style={{ color: '#0EA5E9' }} aria-hidden="true" />;
       case 'ChromaDB':
-        return <Database className={cls} aria-hidden="true" />;
+        return <Database className={className} style={{ color: '#F59E0B' }} aria-hidden="true" />;
       case 'Microsoft Azure':
       case 'Microsoft Entra ID':
-        return <VscAzure className={cls} aria-hidden="true" />;
+        return <VscAzure className={className} style={{ color: '#0078D4' }} aria-hidden="true" />;
       case 'Azure Key Vault':
-        return <KeyRound className={cls} aria-hidden="true" />;
+        return <KeyRound className={className} style={{ color: '#FBBF24' }} aria-hidden="true" />;
       case 'Azure DevOps':
-        return <VscAzureDevops className={cls} aria-hidden="true" />;
+        return <VscAzureDevops className={className} style={{ color: '#0078D7' }} aria-hidden="true" />;
       case 'Azure Monitor':
-        return <Activity className={cls} aria-hidden="true" />;
+        return <Activity className={className} style={{ color: '#38BDF8' }} aria-hidden="true" />;
       case 'Docker':
-        return <SiDocker className={cls} aria-hidden="true" />;
+        return <SiDocker className={className} style={{ color: '#2496ED' }} aria-hidden="true" />;
       case 'Git':
-        return <SiGit className={cls} aria-hidden="true" />;
+        return <SiGit className={className} style={{ color: '#F05032' }} aria-hidden="true" />;
       case 'GitHub':
-        return <SiGithub className={cls} aria-hidden="true" />;
+        return <SiGithub className={`${className} text-[var(--text-primary)]`} aria-hidden="true" />;
       case 'CI/CD':
-        return <Workflow className={cls} aria-hidden="true" />;
+        return <Workflow className={className} style={{ color: '#10B981' }} aria-hidden="true" />;
       case 'Linux':
-        return <SiLinux className={cls} aria-hidden="true" />;
+        return <SiLinux className={className} style={{ color: '#FCC624' }} aria-hidden="true" />;
       case 'Blockchain':
-        return <Boxes className={cls} aria-hidden="true" />;
+        return <Boxes className={className} style={{ color: '#8B5CF6' }} aria-hidden="true" />;
       case 'Pytest':
-        return <SiPytest className={cls} aria-hidden="true" />;
+        return <SiPytest className={className} style={{ color: '#0A9EDC' }} aria-hidden="true" />;
       case 'Automated Testing':
-        return <CheckCircle2 className={cls} aria-hidden="true" />;
+        return <CheckCircle2 className={className} style={{ color: '#10B981' }} aria-hidden="true" />;
       case 'Regression Testing':
-        return <FileCheck2 className={cls} aria-hidden="true" />;
+        return <FileCheck2 className={className} style={{ color: '#38BDF8' }} aria-hidden="true" />;
       case 'LLM Evaluation':
-        return <TestTube2 className={cls} aria-hidden="true" />;
+        return <TestTube2 className={className} style={{ color: '#A855F7' }} aria-hidden="true" />;
       case 'RBAC':
-        return <Lock className={cls} aria-hidden="true" />;
+        return <Lock className={className} style={{ color: '#F59E0B' }} aria-hidden="true" />;
       case 'Vulnerability Assessment':
-        return <ShieldAlert className={cls} aria-hidden="true" />;
+        return <ShieldAlert className={className} style={{ color: '#F43F5E' }} aria-hidden="true" />;
       case 'Security Testing Support':
-        return <ShieldCheck className={cls} aria-hidden="true" />;
+        return <ShieldCheck className={className} style={{ color: '#34D399' }} aria-hidden="true" />;
     }
   }
 
   switch (category) {
     case 'Programming':
-      return <Code2 className={cls} aria-hidden="true" />;
+      return <Code2 className={className} style={{ color: '#38BDF8' }} aria-hidden="true" />;
     case 'AI & LLM':
-      return <Bot className={cls} aria-hidden="true" />;
+      return <Bot className={className} style={{ color: '#14B8A6' }} aria-hidden="true" />;
     case 'Backend':
-      return <Server className={cls} aria-hidden="true" />;
+      return <Server className={className} style={{ color: '#818CF8' }} aria-hidden="true" />;
     case 'Frontend':
-      return <Layers className={cls} aria-hidden="true" />;
+      return <Layers className={className} style={{ color: '#61DAFB' }} aria-hidden="true" />;
     case 'Databases':
-      return <Database className={cls} aria-hidden="true" />;
+      return <Database className={className} style={{ color: '#F59E0B' }} aria-hidden="true" />;
     case 'Cloud & DevOps':
-      return <Cloud className={cls} aria-hidden="true" />;
+      return <Cloud className={className} style={{ color: '#0078D4' }} aria-hidden="true" />;
     case 'Quality Engineering':
-      return <TestTube2 className={cls} aria-hidden="true" />;
+      return <TestTube2 className={className} style={{ color: '#10B981' }} aria-hidden="true" />;
     case 'Security':
-      return <ShieldCheck className={cls} aria-hidden="true" />;
+      return <ShieldCheck className={className} style={{ color: '#F43F5E' }} aria-hidden="true" />;
     default:
-      return <Terminal className={cls} aria-hidden="true" />;
+      return <Terminal className={className} style={{ color: '#38BDF8' }} aria-hidden="true" />;
   }
 }

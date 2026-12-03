@@ -4,12 +4,12 @@ import type { ThemeMode } from '../types/portfolio';
 const STORAGE_KEY = 'debashis-portfolio-theme';
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   const saved = window.localStorage.getItem(STORAGE_KEY);
-  if (saved === 'light' || saved === 'dark' || saved === 'system') {
+  if (saved === 'light' || saved === 'dark') {
     return saved;
   }
-  return 'light';
+  return 'dark';
 }
 
 export function useTheme() {
@@ -17,21 +17,8 @@ export function useTheme() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const media =
-      typeof window.matchMedia === 'function'
-        ? window.matchMedia('(prefers-color-scheme: dark)')
-        : null;
-
-    const applyTheme = () => {
-      const resolvedDark = theme === 'dark' || (theme === 'system' && Boolean(media?.matches));
-      root.classList.toggle('dark', resolvedDark);
-    };
-
-    applyTheme();
+    root.classList.toggle('dark', theme === 'dark');
     window.localStorage.setItem(STORAGE_KEY, theme);
-
-    media?.addEventListener('change', applyTheme);
-    return () => media?.removeEventListener('change', applyTheme);
   }, [theme]);
 
   return { theme, setTheme };

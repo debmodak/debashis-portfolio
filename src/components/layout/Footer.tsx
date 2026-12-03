@@ -9,95 +9,114 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--border-color)] bg-[var(--bg-secondary)]/60 py-12">
+    <footer className="bg-[var(--bg-secondary)] pb-8 pt-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div className="space-y-2">
+        <div className="grid gap-10 md:grid-cols-3">
+          {/* Column 1: Brand */}
+          <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--pill-bg)] font-mono text-xs font-bold text-[var(--pill-text)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-primary)] font-mono text-xs font-bold text-slate-950">
                 {profileData.monogram}
               </span>
-              <span className="font-display text-lg font-black tracking-tight text-[var(--text-primary)]">
+              <span className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)]">
                 {profileData.name}
               </span>
             </div>
-            <p className="max-w-md text-sm text-[var(--text-secondary)]">
+            <p className="max-w-xs text-sm leading-relaxed text-[var(--text-secondary)]">
               {profileData.currentRole} at {profileData.currentOrganization} • {profileData.location}
             </p>
           </div>
 
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-wider">
-            <a href="/#about" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
-              About
-            </a>
-            <a href="/#experience" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
-              Experience
-            </a>
-            <a href="/#skills" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
-              Skills
-            </a>
-            <a href="/#projects" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
-              Projects
-            </a>
-            <a href="/#research" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
-              Research
-            </a>
-            <a href="/#education" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
-              Education
-            </a>
-            <a href="/#certifications" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
-              Certifications
-            </a>
-            <a
-              href={profileData.resumeUrl}
-              download={profileData.resumeFilename}
-              className="text-[var(--accent-primary)] hover:underline"
+          {/* Column 2: Quick Links */}
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              QUICK LINKS
+            </p>
+            <nav
+              aria-label="Footer navigation"
+              className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm"
             >
-              Resume (PDF)
-            </a>
-          </nav>
+              <a href="/#about" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
+                About
+              </a>
+              <a href="/#skills" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
+                Skills
+              </a>
+              <a href="/#experience" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
+                Experience
+              </a>
+              <a href="/#projects" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
+                Projects
+              </a>
+              <a href="/#research" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
+                Research
+              </a>
+              <a href="/#education" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
+                Education
+              </a>
+              <a href="/#certifications" className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)]">
+                Certifications
+              </a>
+              <a
+                href={profileData.resumeUrl}
+                download={profileData.resumeFilename}
+                className="font-medium text-[var(--accent-primary)] hover:underline"
+              >
+                Resume (PDF)
+              </a>
+            </nav>
+          </div>
+
+          {/* Column 3: Connect */}
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+              CONNECT
+            </p>
+            <div className="mt-4 flex items-center gap-2.5">
+              <a
+                href={profileData.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              >
+                <Github className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={profileData.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              >
+                <Linkedin className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${profileData.email}`}
+                aria-label="Send email"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[var(--border-color)] pt-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-xs text-[var(--text-secondary)]">
-            &copy; {currentYear} {profileData.name}. Built with React, TypeScript &amp; Tailwind CSS.
+        {/* Bottom Bar */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[var(--border-color)] pt-6 sm:flex-row">
+          <p className="font-mono text-xs text-[var(--text-muted)]">
+            &copy; {currentYear} {profileData.name}. All rights reserved.
           </p>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={profileData.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile"
-              className="rounded-full border border-[var(--border-color)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-            >
-              <Github className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href={profileData.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              className="rounded-full border border-[var(--border-color)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-            >
-              <Linkedin className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href={`mailto:${profileData.email}`}
-              aria-label="Send email"
-              className="rounded-full border border-[var(--border-color)] p-2 text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-            >
-              <Mail className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-color)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
-            >
-              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to top
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+          >
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+            Back to top
+          </button>
         </div>
       </div>
     </footer>

@@ -1,97 +1,84 @@
-import { Award, GraduationCap } from 'lucide-react';
+import { Award, Calendar, GraduationCap } from 'lucide-react';
 import { educationData } from '../../data/education';
 import { Reveal } from '../common/Reveal';
 
 export function EducationSection() {
-  const primary = educationData.find((e) => e.isPrimary);
-  const secondary = educationData.filter((e) => !e.isPrimary);
-
   return (
     <section
       id="education"
-      className="bg-[var(--bg-secondary)] py-20 sm:py-24"
+      className="border-b border-[var(--border-color)] bg-[var(--bg-primary)] py-24 sm:py-28"
       aria-labelledby="education-heading"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-10 max-w-3xl">
+        <Reveal className="mb-12 max-w-2xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary)]">
-            06 // Academic Background
+            ACADEMIC BACKGROUND
           </p>
           <h2
             id="education-heading"
-            className="mt-2 font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-[var(--text-primary)]"
+            className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
           >
-            Education &amp;{' '}
-            <span className="text-[var(--accent-primary)]">qualifications.</span>
+            Education
           </h2>
         </Reveal>
 
         <div className="space-y-5">
-          {/* Primary Qualification: B.Tech */}
-          {primary && (
-            <Reveal>
-              <article className="card-surface flex flex-col justify-between gap-6 rounded-3xl border p-7 sm:flex-row sm:items-center sm:p-8">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--accent-tint)] text-[var(--accent-primary)]">
-                    <GraduationCap className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-                      Undergraduate Degree
-                    </span>
-                    <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-                      {primary.degree}
-                      {primary.specialization ? ` — ${primary.specialization}` : ''}
-                    </h3>
-                    <p className="mt-1 text-base font-medium text-[var(--text-secondary)]">
-                      {primary.institutionOrBoard}
-                    </p>
-                  </div>
-                </div>
+          {educationData.map((edu, idx) => {
+            const Icon = edu.isPrimary ? GraduationCap : Award;
+            const iconColors = [
+              'bg-sky-500/15 text-sky-400',
+              'bg-emerald-500/15 text-emerald-400',
+              'bg-amber-500/15 text-amber-400',
+            ];
+            const iconStyle = iconColors[idx % iconColors.length];
+            const [scoreMetric, scoreLabel] = edu.scoreLabel.includes(':')
+              ? [edu.scoreLabel.split(':')[1].trim(), edu.scoreLabel.split(':')[0].trim()]
+              : [edu.scoreLabel, 'Score'];
 
-                <div className="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end">
-                  <span className="rounded-full bg-[var(--pill-bg)] px-4 py-1.5 font-mono text-xs font-semibold text-[var(--pill-text)]">
-                    {primary.duration}
-                  </span>
-                  <span className="font-mono text-sm font-bold text-[var(--accent-primary)]">
-                    {primary.scoreLabel}
-                  </span>
-                </div>
-              </article>
-            </Reveal>
-          )}
-
-          {/* Compact Cards for Higher Secondary (WBCHSE) & Secondary (WBBSE) */}
-          <div className="grid gap-5 md:grid-cols-2">
-            {secondary.map((edu, idx) => (
+            return (
               <Reveal key={edu.degree} delay={idx * 0.08}>
-                <article className="card-surface flex h-full flex-col justify-between gap-4 rounded-2xl border p-6 sm:flex-row sm:items-center">
-                  <div className="flex items-start gap-3.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-secondary)] text-[var(--accent-secondary)]">
-                      <Award className="h-5 w-5" aria-hidden="true" />
+                <article className="card-surface flex flex-col justify-between gap-5 rounded-2xl border p-6 sm:flex-row sm:items-center sm:p-7 hover:border-[var(--accent-primary)]/50">
+                  <div className="flex items-start gap-4">
+                    <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}>
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="font-display text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                      {edu.isPrimary && (
+                        <span className="mb-1.5 inline-block rounded-full bg-[var(--accent-tint)] px-3 py-0.5 font-mono text-[11px] font-semibold text-[var(--accent-primary)]">
+                          Primary Qualification
+                        </span>
+                      )}
+                      <h3 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
                         {edu.degree}
                       </h3>
-                      <p className="mt-0.5 font-mono text-xs text-[var(--text-secondary)]">
-                        Board: {edu.institutionOrBoard}
-                      </p>
+                      {edu.specialization && (
+                        <p className="mt-0.5 font-mono text-xs font-medium text-[var(--accent-primary)]">
+                          {edu.specialization}
+                        </p>
+                      )}
+                      <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-xs text-[var(--text-secondary)]">
+                        <span>{edu.institutionOrBoard}</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3.5 w-3.5 text-[var(--accent-primary)]" aria-hidden="true" />
+                          {edu.duration}
+                        </span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 sm:flex-col sm:items-end">
-                    <span className="rounded-full border border-[var(--border-color)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-secondary)]">
-                      {edu.duration}
+                  {/* Right Rounded-XL Score Box */}
+                  <div className="flex shrink-0 flex-col items-start justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-5 py-3 text-left sm:items-center sm:text-center">
+                    <span className="font-display text-xl font-bold text-[var(--accent-primary)]">
+                      {scoreMetric}
                     </span>
-                    <span className="font-mono text-xs font-bold text-[var(--accent-primary)]">
-                      {edu.scoreLabel}
+                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                      {scoreLabel}
                     </span>
                   </div>
                 </article>
               </Reveal>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

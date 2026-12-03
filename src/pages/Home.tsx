@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { HeroSection } from '../components/sections/HeroSection';
 import { AboutSection } from '../components/sections/AboutSection';
-import { ExperienceSection } from '../components/sections/ExperienceSection';
 import { SkillsSection } from '../components/sections/SkillsSection';
+import { ExperienceSection } from '../components/sections/ExperienceSection';
 import { ProjectsSection } from '../components/sections/ProjectsSection';
 import { ResearchSection } from '../components/sections/ResearchSection';
 import { EducationSection } from '../components/sections/EducationSection';
@@ -35,8 +35,8 @@ export function Home({ onOpenResume }: HomeProps) {
     <>
       <HeroSection onOpenResume={onOpenResume} />
       <AboutSection />
-      <ExperienceSection />
       <SkillsSection />
+      <ExperienceSection />
       <ProjectsSection />
       <ResearchSection />
       <EducationSection />

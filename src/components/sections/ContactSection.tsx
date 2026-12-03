@@ -78,91 +78,147 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-24" aria-labelledby="contact-heading">
+    <section
+      id="contact"
+      className="border-b border-[var(--border-color)] bg-[var(--bg-secondary)] py-24 sm:py-28"
+      aria-labelledby="contact-heading"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mb-12 max-w-3xl">
+        <Reveal className="mb-12 max-w-2xl">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-primary)]">
-            09 // Contact
+            CONTACT ME
           </p>
           <h2
             id="contact-heading"
-            className="mt-2 font-display text-[clamp(2rem,4vw,3rem)] font-bold tracking-tight text-[var(--text-primary)]"
+            className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
           >
-            Have an engineering challenge?{' '}
-            <span className="text-[var(--accent-primary)]">Let&rsquo;s connect.</span>
+            Get In Touch
           </h2>
+          <p className="mt-2 text-base text-[var(--text-secondary)]">
+            Open to discussing software engineering, Generative AI, Python backend, and quality
+            engineering opportunities.
+          </p>
         </Reveal>
 
-        <Reveal delay={0.08} className="grid gap-8 lg:grid-cols-12">
-          {/* Direct Contact Card */}
-          <div className="space-y-6 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 lg:col-span-5">
+        {/* 2-Column Equal-Width Grid (matching banti-j.netlify.app) */}
+        <Reveal delay={0.08} className="grid gap-8 lg:grid-cols-2">
+          {/* Left: Let's Connect */}
+          <div className="card-surface flex min-w-0 flex-col justify-between rounded-2xl border p-5 sm:p-8">
             <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)]">
-                Direct Electronic Mail
+              <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                Let&rsquo;s Connect
+              </h3>
+              <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                Reach out directly via email or connect on GitHub and LinkedIn.
               </p>
-              <p className="mt-2 break-all font-mono text-sm font-bold text-[var(--text-primary)]">
-                {profileData.email}
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2.5">
-                <a
-                  href={`mailto:${profileData.email}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-4 py-2 font-mono text-xs font-semibold text-white transition-opacity hover:opacity-90"
-                >
-                  <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                  Send Email
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-color)] px-4 py-2 font-mono text-xs font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
-                >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      Copy Email
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
 
-            <div className="border-t border-[var(--border-color)] pt-5">
-              <p className="font-mono text-xs uppercase tracking-widest text-[var(--text-secondary)]">
-                Professional Profiles
-              </p>
-              <div className="mt-3 flex flex-col gap-2.5">
-                <a
-                  href={profileData.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
-                >
-                  <Linkedin className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                  LinkedIn Profile
-                </a>
+              <div className="mt-6 space-y-4">
+                {/* Email Row + Copy Button */}
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)]/70 p-3.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-500/15 text-sky-400">
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] text-[var(--text-muted)]">Email</p>
+                      <p className="truncate font-mono text-xs font-semibold text-[var(--text-primary)]">
+                        {profileData.email}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border-color)] px-3 py-1.5 font-mono text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        Copy
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* GitHub Row */}
                 <a
                   href={profileData.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-sm font-medium text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                  className="flex items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)]/70 p-3.5 transition-colors hover:border-violet-400/60"
                 >
-                  <Github className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                  GitHub (@{profileData.githubUsername})
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-400">
+                    <Github className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[11px] text-[var(--text-muted)]">GitHub</p>
+                    <p className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                      github.com/{profileData.githubUsername}
+                    </p>
+                  </div>
                 </a>
-                <span className="inline-flex items-center gap-2.5 text-sm text-[var(--text-secondary)]">
-                  <MapPin className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
-                  {profileData.location}
-                </span>
+
+                {/* LinkedIn Row */}
+                <a
+                  href={profileData.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)]/70 p-3.5 transition-colors hover:border-blue-400/60"
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
+                    <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] text-[var(--text-muted)]">LinkedIn</p>
+                    <p className="truncate font-mono text-xs font-semibold text-[var(--text-primary)]">
+                      linkedin.com/in/debashis-modak-837461271
+                    </p>
+                  </div>
+                </a>
+
+                {/* Location Row */}
+                <div className="flex items-center gap-3 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)]/70 p-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[11px] text-[var(--text-muted)]">Location</p>
+                    <p className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                      {profileData.location}
+                    </p>
+                  </div>
+                </div>
               </div>
+            </div>
+
+            {/* 2 Stacked Full-Width CTA Buttons */}
+            <div className="mt-6 space-y-2.5">
+              <a
+                href={`mailto:${profileData.email}`}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-[var(--accent-strong)] hover:text-white"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Send Direct Email
+              </a>
+              <a
+                href={profileData.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent-primary)]"
+              >
+                <Linkedin className="h-4 w-4 text-[var(--accent-primary)]" aria-hidden="true" />
+                Connect on LinkedIn
+              </a>
             </div>
           </div>
 
-          {/* Netlify Contact Form */}
+          {/* Right: Send a Message */}
           <form
             name="contact"
             method="POST"
@@ -170,21 +226,25 @@ export function ContactSection() {
             netlify-honeypot="bot-field"
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            className="space-y-4 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-card)] p-7 lg:col-span-7"
+            className="card-surface flex min-w-0 flex-col justify-between rounded-2xl border p-5 sm:p-8"
           >
-            <input type="hidden" name="form-name" value="contact" />
-            <p className="hidden">
-              <label>
-                Don&rsquo;t fill this out if you&rsquo;re human:
-                <input {...register('botField')} tabIndex={-1} autoComplete="off" />
-              </label>
-            </p>
+            <div className="space-y-4">
+              <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                Send a Message
+              </h3>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+              <input type="hidden" name="form-name" value="contact" />
+              <p className="hidden">
+                <label>
+                  Don&rsquo;t fill this out if you&rsquo;re human:
+                  <input {...register('botField')} tabIndex={-1} autoComplete="off" />
+                </label>
+              </p>
+
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]"
+                  className="block font-mono text-xs font-medium text-[var(--text-secondary)]"
                 >
                   Full Name
                 </label>
@@ -196,10 +256,10 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
                   placeholder="Your name"
-                  className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
                 {errors.name && (
-                  <p id="contact-name-error" role="alert" className="mt-1 text-xs text-red-500">
+                  <p id="contact-name-error" role="alert" className="mt-1 text-xs text-red-400">
                     {errors.name.message}
                   </p>
                 )}
@@ -208,7 +268,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]"
+                  className="block font-mono text-xs font-medium text-[var(--text-secondary)]"
                 >
                   Email Address
                 </label>
@@ -220,88 +280,93 @@ export function ContactSection() {
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
                   placeholder="you@company.com"
-                  className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
                 />
                 {errors.email && (
-                  <p id="contact-email-error" role="alert" className="mt-1 text-xs text-red-500">
+                  <p id="contact-email-error" role="alert" className="mt-1 text-xs text-red-400">
                     {errors.email.message}
                   </p>
                 )}
               </div>
-            </div>
 
-            <div>
-              <label
-                htmlFor="contact-subject"
-                className="block font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]"
-              >
-                Subject
-              </label>
-              <input
-                id="contact-subject"
-                type="text"
-                {...register('subject')}
-                aria-invalid={Boolean(errors.subject)}
-                aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
-                placeholder="Role opportunity, AI project, or collaboration"
-                className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
-              />
-              {errors.subject && (
-                <p id="contact-subject-error" role="alert" className="mt-1 text-xs text-red-500">
-                  {errors.subject.message}
-                </p>
+              <div>
+                <label
+                  htmlFor="contact-subject"
+                  className="block font-mono text-xs font-medium text-[var(--text-secondary)]"
+                >
+                  Subject
+                </label>
+                <input
+                  id="contact-subject"
+                  type="text"
+                  {...register('subject')}
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
+                  placeholder="Role opportunity, AI project, or collaboration"
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+                {errors.subject && (
+                  <p id="contact-subject-error" role="alert" className="mt-1 text-xs text-red-400">
+                    {errors.subject.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-message"
+                  className="block font-mono text-xs font-medium text-[var(--text-secondary)]"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="contact-message"
+                  rows={4}
+                  {...register('message')}
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
+                  placeholder="Share details about your team, role, or engineering challenge..."
+                  className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] focus:border-[var(--accent-primary)] focus:outline-none"
+                />
+                {errors.message && (
+                  <p id="contact-message-error" role="alert" className="mt-1 text-xs text-red-400">
+                    {errors.message.message}
+                  </p>
+                )}
+              </div>
+
+              {submitStatus === 'success' && (
+                <div
+                  role="status"
+                  className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-400"
+                >
+                  Thank you! Your message has been submitted.
+                </div>
+              )}
+
+              {submitStatus === 'error' && errorMessage && (
+                <div
+                  role="alert"
+                  className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-300"
+                >
+                  {errorMessage}
+                </div>
               )}
             </div>
 
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="block font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]"
+            <div className="mt-5 space-y-2">
+              <button
+                type="submit"
+                disabled={submitStatus === 'submitting'}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-[var(--accent-strong)] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Message
-              </label>
-              <textarea
-                id="contact-message"
-                rows={4}
-                {...register('message')}
-                aria-invalid={Boolean(errors.message)}
-                aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                placeholder="Share details about your team, role, or engineering challenge..."
-                className="mt-1.5 w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-2.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent-primary)] focus:outline-none"
-              />
-              {errors.message && (
-                <p id="contact-message-error" role="alert" className="mt-1 text-xs text-red-500">
-                  {errors.message.message}
-                </p>
-              )}
+                <Send className="h-4 w-4" aria-hidden="true" />
+                {submitStatus === 'submitting' ? 'Sending...' : 'Send Message'}
+              </button>
+              <p className="text-center font-mono text-[11px] text-[var(--text-muted)]">
+                Powered by Netlify Forms
+              </p>
             </div>
-
-            {submitStatus === 'success' && (
-              <div
-                role="status"
-                className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs font-medium text-emerald-700 dark:text-emerald-300"
-              >
-                Thank you! Your message has been submitted.
-              </div>
-            )}
-
-            {submitStatus === 'error' && errorMessage && (
-              <div
-                role="alert"
-                className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs font-medium text-amber-800 dark:text-amber-300"
-              >
-                {errorMessage}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={submitStatus === 'submitting'}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <Send className="h-3.5 w-3.5" aria-hidden="true" />
-              {submitStatus === 'submitting' ? 'Sending...' : 'Send Message'}
-            </button>
           </form>
         </Reveal>
       </div>

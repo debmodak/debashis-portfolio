@@ -43,7 +43,7 @@ describe('Debashis Modak Portfolio — Unit & Integration Tests', () => {
   it('renders hero, profile photograph, current role, and experience progression', () => {
     renderApp(['/']);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Debashis/i);
-    expect(screen.getByAltText(/Portrait of Debashis Modak/i)).toBeInTheDocument();
+    expect(screen.getAllByAltText(/Portrait of Debashis Modak/i).length).toBe(2);
     expect(screen.getAllByText(/Dev5 – Quality Engineering & Cybersecurity/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/366Pi Technologies/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Nash Industries Pvt Ltd/i)).toBeInTheDocument();
@@ -51,8 +51,10 @@ describe('Debashis Modak Portfolio — Unit & Integration Tests', () => {
     expect(screen.getByText(/81\.6%/i)).toBeInTheDocument();
     expect(screen.getByText(/WBBSE/i)).toBeInTheDocument();
     expect(screen.getByText(/68\.7%/i)).toBeInTheDocument();
-    const resumeLink = screen.getByRole('link', { name: /Download Resume/i });
+    const resumeLink = screen.getByRole('link', { name: /Resume \(PDF\)/i });
     expect(resumeLink).toHaveAttribute('href', '/documents/Debashis_Modak_Resume_2027.pdf');
+    expect(screen.getAllByRole('link', { name: /View Details/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button', { name: /Quick Spec/i }).length).toBeGreaterThan(0);
   });
 
   it('uses current debmodak GitHub URLs and never outdated 2662Debashis008 URLs', () => {
@@ -85,10 +87,11 @@ describe('Debashis Modak Portfolio — Unit & Integration Tests', () => {
   it('switches theme and persists selection to localStorage', async () => {
     const user = userEvent.setup();
     renderApp(['/']);
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
     const themeBtn = screen.getByRole('button', { name: /Switch theme/i });
     await user.click(themeBtn);
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(window.localStorage.getItem('debashis-portfolio-theme')).toBe('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+    expect(window.localStorage.getItem('debashis-portfolio-theme')).toBe('light');
   });
 
   it('validates contact form fields and shows accessible errors', async () => {
